@@ -1,5 +1,6 @@
 from pydantic import PostgresDsn, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
 
 
 class Settings(BaseSettings):
@@ -12,6 +13,19 @@ class Settings(BaseSettings):
     app_name: str
     debug: bool
     secret_key: str
+    app_host: str
+    app_port: int
+
+    db_name: str
+
+    db_url_prefix: str
+
+    @property
+    def sqlalchemy_database_uri(self) -> str:
+        return URL.create(
+            drivername=self.db_url_prefix,
+            database=self.db_name,
+        ).render_as_string(hide_password=False)
 
 
 settings = Settings()
