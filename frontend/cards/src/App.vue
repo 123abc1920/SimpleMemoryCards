@@ -3,14 +3,16 @@ import { ref } from "vue";
 import Cards from "./pages/Cards.vue";
 import Dictionary from "./pages/Dictionary.vue";
 
-const currentPage = ref("first");
+import Navbar from "./components/Navbar.vue";
+
+const currentPage = ref("cards");
 </script>
 
 <template>
-  <Transition name="fade" mode="out-in">
-    <Cards v-if="currentPage === 'first'" @next="currentPage = 'second'" />
-    <Dictionary v-else @back="currentPage = 'first'" />
-  </Transition>
+  <Navbar @back="currentPage = 'cards'" @next="currentPage = 'dictionary'" />
+
+  <Cards v-if="currentPage === 'cards'" />
+  <Dictionary v-if="currentPage === 'dictionary'" />
 </template>
 
 <style scoped></style>
