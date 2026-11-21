@@ -1,5 +1,8 @@
 <script setup>
-const emit = defineEmits(["back"]);
+import { ref } from "vue";
+
+const editRightWord = ref(false);
+const editLeftWord = ref(false);
 </script>
 
 <template>
@@ -14,15 +17,40 @@ const emit = defineEmits(["back"]);
     <div class="d-flex flex-column gap-2 m-2">
       <div class="d-flex flex-row gap-3">
         <div class="d-flex flex-row gap-2 w-100">
-          <p class="lead text-primary w-100 text-start mb-0">Слово</p>
-          <button type="button" class="btn btn-outline-secondary">
-            <i class="bi bi-pencil-fill"></i>
+          <p
+            v-if="!editLeftWord"
+            class="lead text-light w-100 text-start mb-0"
+          >
+            Слово
+          </p>
+          <input v-else type="text" class="form-control" value="Слово" />
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            @click="editLeftWord = !editLeftWord"
+          >
+            <i v-if="!editLeftWord" class="bi bi-pencil-fill"></i>
+            <i v-else class="bi bi-check-lg"></i>
           </button>
         </div>
+
         <div class="d-flex flex-row gap-2 w-100">
-          <p class="lead text-secondary w-100 text-start mb-0">Слово</p>
-          <button type="button" class="btn btn-outline-secondary">
-            <i class="bi bi-pencil-fill"></i>
+          <p
+            v-if="!editRightWord"
+            class="lead text-secondary w-100 text-start mb-0"
+          >
+            Слово
+          </p>
+          <input v-else type="text" class="form-control" value="Слово" />
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            @click="editRightWord = !editRightWord"
+          >
+            <i v-if="!editRightWord" class="bi bi-pencil-fill"></i>
+            <i v-else class="bi bi-check-lg"></i>
           </button>
         </div>
       </div>

@@ -1,6 +1,4 @@
-<script setup>
-const emit = defineEmits(["next"]);
-</script>
+<script setup></script>
 
 <template>
   <div class="container text-center mt-5">
