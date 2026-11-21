@@ -13,14 +13,14 @@ import particlesConfig from "./assets/background.json";
 <template>
   <Navbar @back="currentPage = 'cards'" @next="currentPage = 'dictionary'" />
 
-  <div class="page-wrapper">
-    <vue-particles id="tsparticles" :options="particlesConfig" />
+  <main class="page-wrapper">
+    <vue-particles class="z-n1 position-absolute" id="tsparticles" :options="particlesConfig" />
 
-    <main class="content">
+    <div class="content">
       <Cards v-if="currentPage === 'cards'" />
       <Dictionary v-if="currentPage === 'dictionary'" />
-    </main>
-  </div>
+    </div>
+  </main>
 </template>
 
 <style scoped></style>
