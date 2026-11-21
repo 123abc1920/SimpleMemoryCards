@@ -1,8 +1,21 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
 const editRightWord = ref(false);
 const editLeftWord = ref(false);
+
+const cards = ref([]);
+
+/*const fetchCards = async () => {
+  const response = await fetch("http://localhost:8000/api/v1/search");
+  const data = await response.json();
+
+  cards.value = data.map((item) => ({
+    ...item,
+    isEditingLeft: false,
+    isEditingRight: false,
+  }));
+};*/
 </script>
 
 <template>
@@ -16,11 +29,12 @@ const editLeftWord = ref(false);
 
     <div class="d-flex flex-column gap-2 m-2">
       <div class="d-flex flex-row gap-3">
+        <button type="button" class="btn btn-danger">
+          <i class="bi bi-trash-fill"></i>
+        </button>
+
         <div class="d-flex flex-row gap-2 w-100">
-          <p
-            v-if="!editLeftWord"
-            class="lead text-light w-100 text-start mb-0"
-          >
+          <p v-if="!editLeftWord" class="lead text-light w-100 text-start mb-0">
             Слово
           </p>
           <input v-else type="text" class="form-control" value="Слово" />
