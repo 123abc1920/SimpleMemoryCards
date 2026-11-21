@@ -6,7 +6,7 @@ const emit = defineEmits(["next"]);
   <div class="container text-center mt-5">
     <div class="d-flex flex-column flex-md-row gap-3">
       <div class="w-100">
-        <div class="card border-primary ratio ratio-16x9">
+        <div class="card bg-dark border-primary ratio ratio-16x9">
           <div class="d-flex justify-content-center align-items-center p-3">
             <h3 class="text-body-secondary">Карта</h3>
           </div>
