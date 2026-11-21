@@ -2,6 +2,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from app.core.config import settings
+from app.features import dictionary_router
+
+
+def register_routes(app: FastAPI):
+    app.include_router(dictionary_router)
 
 
 def init_app() -> FastAPI:
@@ -14,6 +19,8 @@ def init_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    register_routes(app)
 
     return app
 
