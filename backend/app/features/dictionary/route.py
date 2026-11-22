@@ -1,22 +1,49 @@
-from fastapi import APIRouter, Depends, WebSocket, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, status
+
+from app.db.sessions import get_session
+from .schemas import CreateWordPayload, WordsListResponse, WordPairResponse
+
+from app.repositories.word_repository import WordRepository
+from app.services.word_service import WordService
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(tags=["Dictionary"])
 
 
-@router.get(
-    "/api/v1/word",
-    status_code=status.HTTP_200_OK,
-)
-async def get_word():
-    pass
+def get_word_repository(
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> WordRepository:
+    return WordRepository(session)
+
+
+def get_word_service(
+    repository: Annotated[WordRepository, Depends(get_word_repository)],
+) -> WordService:
+    return WordService(repository)
 
 
 @router.post(
     "/api/v1/word",
     status_code=status.HTTP_201_CREATED,
 )
-async def set_word():
-    pass
+async def set_word(
+    payload: CreateWordPayload,
+    service: Annotated[WordService, Depends(get_word_service)],
+):
+    wordpair = await service.add_word(
+        word=payload.word, translation=payload.translation
+    )
+    return WordPairResponse(word=wordpair.word, translation=wordpair.translation)
+
+
+@router.get(
+    "/api/v1/word",
+    status_code=status.HTTP_200_OK,
+)
+async def get_word() -> WordPairResponse:
+    return WordPairResponse(word="test", translation="test2")
 
 
 @router.delete(
