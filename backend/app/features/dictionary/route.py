@@ -35,7 +35,9 @@ async def set_word(
     wordpair = await service.add_word(
         word=payload.word, translation=payload.translation
     )
-    return WordPairResponse(word=wordpair.word, translation=wordpair.translation)
+    return WordPairResponse(
+        id=wordpair.id, word=wordpair.word, translation=wordpair.translation
+    )
 
 
 @router.get(
