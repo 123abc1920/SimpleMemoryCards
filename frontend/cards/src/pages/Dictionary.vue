@@ -4,7 +4,31 @@ import { ref, onMounted } from "vue";
 const editingLeftId = ref(null);
 const editingRightId = ref(null);
 
+const isNewWord = ref(false);
+
 const wordpairs = ref([]);
+
+const addWord = async (_word, _translation) => {
+  try {
+    const response = await fetch(`http://localhost:8001/api/v1/word`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ word: _word, translation: _translation }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Ошибка HTTP: ${response.status}`);
+    }
+
+    let result = await response.json();
+    wordpairs.value.push(result);
+    isNewWord.value = false;
+  } catch (error) {
+    console.error("Ошибка запроса /api/v1/word:", error);
+  }
+};
 
 const fetchCards = async (_text) => {
   try {
@@ -19,7 +43,7 @@ const fetchCards = async (_text) => {
 
     return await response.json();
   } catch (error) {
-    console.error("Ошибка запроса:", error);
+    console.error("Ошибка запроса /api/v1/search:", error);
     return [];
   }
 };
@@ -51,8 +75,42 @@ onMounted(async () => {
       >
         <i class="bi bi-search"></i>
       </button>
-      <button type="button" class="btn btn-outline-success" @click="">
+      <button
+        type="button"
+        class="btn btn-outline-success"
+        @click="isNewWord = true"
+      >
         <i class="bi bi-plus"></i>
+      </button>
+    </div>
+
+    <div v-if="isNewWord" class="d-flex flex-row gap-2 mb-5">
+      <input
+        v-model="addWordText"
+        type="text"
+        class="form-control"
+        placeholder="Слово"
+      />
+      <input
+        v-model="addTranslateText"
+        type="text"
+        class="form-control"
+        placeholder="Перевод"
+      />
+
+      <button
+        type="button"
+        class="btn btn-success ms-2"
+        @click="addWord(addWordText, addTranslateText)"
+      >
+        <i class="bi bi-check-lg"></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-danger"
+        @click="isNewWord = false"
+      >
+        <i class="bi bi-x-lg"></i>
       </button>
     </div>
 
@@ -77,6 +135,7 @@ onMounted(async () => {
             v-else
             v-model="wordpair.word"
             type="text"
+            placeholder="Слово"
             class="form-control"
           />
 
@@ -108,6 +167,7 @@ onMounted(async () => {
             v-else
             v-model="wordpair.translation"
             type="text"
+            placeholder="Перевод"
             class="form-control"
           />
 
