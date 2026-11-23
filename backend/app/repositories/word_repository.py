@@ -1,3 +1,4 @@
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import WordPair
 
@@ -13,3 +14,17 @@ class WordRepository:
         await self.session.refresh(word_pair)
 
         return word_pair
+
+    async def search_word(self, text: str | None = None) -> list[WordPair]:
+        if text is None or text == "":
+            all_pairs = (await self.session.scalars(select(WordPair))).all()
+            return all_pairs
+
+        stmt = select(WordPair).where(
+            or_(
+                WordPair.word.ilike(f"%{text}%"),
+                WordPair.translation.ilike(f"%{text}%"),
+            )
+        )
+        result = await self.session.scalars(stmt)
+        return list(result.all())

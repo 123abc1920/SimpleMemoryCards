@@ -8,3 +8,6 @@ class WordService:
 
     async def add_word(self, word: str, translation: str) -> WordPair:
         return await self.repository.add_word(word=word, translation=translation)
+
+    async def search_word(self, text: str | None = None) -> list[WordPair]:
+        return await self.repository.search_word(text)

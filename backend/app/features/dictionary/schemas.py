@@ -1,10 +1,12 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class WordPairResponse(BaseModel):
     id: int
     word: str = Field(min_length=1)
     translation: str = Field(min_length=1)
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class CreateWordPayload(BaseModel):

@@ -68,5 +68,9 @@ async def update_word():
     "/api/v1/search",
     status_code=status.HTTP_200_OK,
 )
-async def find_word():
-    pass
+async def find_word(
+    service: Annotated[WordService, Depends(get_word_service)],
+    text: str | None = None,
+):
+    search_result = await service.search_word(text)
+    return WordsListResponse(wordpairs=search_result)
