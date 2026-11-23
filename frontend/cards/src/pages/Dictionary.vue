@@ -4,28 +4,51 @@ import { ref, onMounted } from "vue";
 const editingLeftId = ref(null);
 const editingRightId = ref(null);
 
-const wordpairs = ref([
-  { id: 1, word: "test1", translation: "ttest1" },
-  { id: 2, word: "test2", translation: "ttest2" },
-]);
+const wordpairs = ref([]);
 
-/*const fetchCards = async () => {
-  const response = await fetch("http://localhost:8000/api/v1/search");
-  const data = await response.json();
+const fetchCards = async (_text) => {
+  try {
+    const params = new URLSearchParams({ text: _text });
+    const response = await fetch(
+      `http://localhost:8001/api/v1/search?${params}`,
+    );
 
-  cards.value = data.map((item) => ({
-    ...item,
-    isEditingLeft: false,
-    isEditingRight: false,
-  }));
-};*/
+    if (!response.ok) {
+      throw new Error(`HTTP ошибка: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Ошибка запроса:", error);
+    return [];
+  }
+};
+
+const setWordPairs = async (_text) => {
+  const cardsResult = await fetchCards(_text);
+  wordpairs.value = cardsResult.wordpairs;
+};
+
+onMounted(async () => {
+  await setWordPairs("");
+});
 </script>
 
 <template>
   <div class="container text-center mt-5">
     <div class="d-flex flex-row gap-2 mb-4">
-      <input class="form-control" type="text" placeholder="Найти слово" />
-      <button type="button" class="btn btn-primary px-5">
+      <input
+        v-model="search_line_text"
+        class="form-control"
+        type="text"
+        @keyup.enter="setWordPairs(search_line_text)"
+        placeholder="Найти слово"
+      />
+      <button
+        type="button"
+        class="btn btn-primary px-5"
+        @click="setWordPairs(search_line_text)"
+      >
         <i class="bi bi-search"></i>
       </button>
       <button type="button" class="btn btn-outline-success" @click="">
