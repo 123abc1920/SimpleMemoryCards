@@ -33,3 +33,19 @@ class WordRepository:
         await self.session.execute(delete(WordPair).where(WordPair.id == id))
         await self.session.commit()
         return id
+
+    async def update_word(
+        self, id: int, word: str, translation: str
+    ) -> WordPair | None:
+        result = await self.session.scalars(select(WordPair).where(WordPair.id == id))
+        word_pair: WordPair = result.one_or_none()
+
+        if word_pair is None:
+            return word_pair
+
+        word_pair.word = word
+        word_pair.translation = translation
+        await self.session.commit()
+        await self.session.refresh(word_pair)
+
+        return word_pair

@@ -1,12 +1,41 @@
 <script setup>
 import { ref, onMounted } from "vue";
 
-const editingLeftId = ref(null);
-const editingRightId = ref(null);
+const editingId = ref(null);
 
 const isNewWord = ref(false);
 
 const wordpairs = ref([]);
+
+const updateWordPair = async (_id, _word, _translation) => {
+  try {
+    const response = await fetch("http://localhost:8001/api/v1/word", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        id: _id,
+        word: _word,
+        translation: _translation,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Ошибка HTTP: ${response.status}`);
+    }
+
+    const updatedWordPair = await response.json();
+    const index = wordpairs.value.findIndex(
+      (item) => item.id === updatedWordPair.id,
+    );
+    if (index !== -1) {
+      wordpairs.value[index] = updatedWordPair;
+    }
+  } catch (error) {
+    console.error("Ошибка запроса /api/v1/word:", error);
+  }
+};
 
 const removeWordPair = async (_id) => {
   try {
@@ -131,12 +160,12 @@ onMounted(async () => {
       </button>
     </div>
 
-    <div
-      v-for="wordpair in wordpairs"
-      :key="wordpair.id"
-      class="d-flex flex-column gap-2 m-2"
-    >
-      <div class="d-flex flex-row gap-3">
+    <div class="d-flex flex-column gap-2">
+      <div
+        v-for="wordpair in wordpairs"
+        :key="wordpair.id"
+        class="d-flex flex-row gap-4 align-items-center"
+      >
         <button
           type="button"
           class="btn btn-danger"
@@ -145,9 +174,9 @@ onMounted(async () => {
           <i class="bi bi-trash-fill"></i>
         </button>
 
-        <div class="d-flex flex-row gap-2 w-100">
+        <div class="d-flex flex-row gap-2 w-100 underline-div">
           <p
-            v-if="editingLeftId !== wordpair.id"
+            v-if="editingId !== wordpair.id"
             class="lead text-light w-100 text-start mb-0"
           >
             {{ wordpair.word }}
@@ -157,29 +186,11 @@ onMounted(async () => {
             v-model="wordpair.word"
             type="text"
             placeholder="Слово"
-            class="form-control"
+            class="form-control w-100"
           />
 
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            @click="
-              editingLeftId =
-                editingLeftId === wordpair.id ? null : wordpair.id;
-              editingRightId = null;
-            "
-          >
-            <i
-              v-if="editingLeftId !== wordpair.id"
-              class="bi bi-pencil-fill"
-            ></i>
-            <i v-else class="bi bi-check-lg"></i>
-          </button>
-        </div>
-
-        <div class="d-flex flex-row gap-2 w-100">
           <p
-            v-if="editingRightId !== wordpair.id"
+            v-if="editingId !== wordpair.id"
             class="lead text-secondary w-100 text-start mb-0"
           >
             {{ wordpair.translation }}
@@ -189,26 +200,28 @@ onMounted(async () => {
             v-model="wordpair.translation"
             type="text"
             placeholder="Перевод"
-            class="form-control"
+            class="form-control w-100"
           />
-
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            @click="
-              editingRightId =
-                editingRightId === wordpair.id ? null : wordpair.id;
-              editingLeftId = null;
-            "
-          >
-            <i
-              v-if="editingRightId !== wordpair.id"
-              class="bi bi-pencil-fill"
-            ></i>
-            <i v-else class="bi bi-check-lg"></i>
-          </button>
         </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          @click="
+            if (editingId === null) {
+              editingId = wordpair.id;
+            } else {
+              updateWordPair(wordpair.id, wordpair.word, wordpair.translation);
+              editingId = null;
+            }
+          "
+        >
+          <i v-if="editingId !== wordpair.id" class="bi bi-pencil-fill"></i>
+          <i v-else class="bi bi-check-lg"></i>
+        </button>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped></style>

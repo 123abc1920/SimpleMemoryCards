@@ -14,6 +14,12 @@ class CreateWordPayload(BaseModel):
     translation: str = Field(min_length=1)
 
 
+class UpdateWordPayload(BaseModel):
+    id: int
+    word: str = Field(min_length=1)
+    translation: str = Field(min_length=1)
+
+
 class WordsListResponse(BaseModel):
     wordpairs: list[WordPairResponse]
 

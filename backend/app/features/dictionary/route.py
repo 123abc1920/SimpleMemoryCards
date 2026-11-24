@@ -1,11 +1,12 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.db.sessions import get_session
 from .schemas import (
     CreateWordPayload,
     DeletedIdResponse,
+    UpdateWordPayload,
     WordsListResponse,
     WordPairResponse,
 )
@@ -28,7 +29,7 @@ def get_word_service(
 ) -> WordService:
     return WordService(repository)
 
-
+# TODO: add exceptions
 @router.post(
     "/api/v1/word",
     status_code=status.HTTP_201_CREATED,
@@ -69,8 +70,21 @@ async def delete_word(
     "/api/v1/word",
     status_code=status.HTTP_200_OK,
 )
-async def update_word():
-    pass
+async def update_word(
+    payload: UpdateWordPayload,
+    service: Annotated[WordService, Depends(get_word_service)],
+) -> WordPairResponse:
+    word_pair = await service.update_word(payload.id, payload.word, payload.translation)
+
+    if word_pair is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Word with id={payload.id} not found",
+        )
+
+    return WordPairResponse(
+        id=word_pair.id, word=word_pair.word, translation=word_pair.translation
+    )
 
 
 @router.get(

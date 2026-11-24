@@ -21,6 +21,22 @@ $green:   #3cf281;
 $teal:    #3f81a2;
 $cyan:    #32fbe2;
 
+.underline-div {
+  position: relative;
+  padding-bottom: 8px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgba($purple, 0.6);
+    box-shadow: 0 2px 10px rgba($purple, 0.4); 
+  }
+}
+
 @import "bootswatch/dist/vapor/variables";
 @import "bootstrap/scss/bootstrap";
 @import "bootswatch/dist/vapor/bootswatch";
