@@ -8,6 +8,23 @@ const isNewWord = ref(false);
 
 const wordpairs = ref([]);
 
+const removeWordPair = async (_id) => {
+  try {
+    const response = await fetch(`http://localhost:8001/api/v1/word/${_id}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Ошибка HTTP: ${response.status}`);
+    }
+
+    let result = await response.json();
+    wordpairs.value = wordpairs.value.filter((wordpair) => wordpair.id !== _id);
+  } catch (error) {
+    console.error("Ошибка запроса /api/v1/word:", error);
+  }
+};
+
 const addWord = async (_word, _translation) => {
   try {
     const response = await fetch(`http://localhost:8001/api/v1/word`, {
@@ -120,7 +137,11 @@ onMounted(async () => {
       class="d-flex flex-column gap-2 m-2"
     >
       <div class="d-flex flex-row gap-3">
-        <button type="button" class="btn btn-danger">
+        <button
+          type="button"
+          class="btn btn-danger"
+          @click="removeWordPair(wordpair.id)"
+        >
           <i class="bi bi-trash-fill"></i>
         </button>
 

@@ -3,7 +3,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 
 from app.db.sessions import get_session
-from .schemas import CreateWordPayload, WordsListResponse, WordPairResponse
+from .schemas import (
+    CreateWordPayload,
+    DeletedIdResponse,
+    WordsListResponse,
+    WordPairResponse,
+)
 
 from app.repositories.word_repository import WordRepository
 from app.services.word_service import WordService
@@ -49,11 +54,15 @@ async def get_word() -> WordPairResponse:
 
 
 @router.delete(
-    "/api/v1/word",
+    "/api/v1/word/{id}",
     status_code=status.HTTP_200_OK,
 )
-async def delete_word():
-    pass
+async def delete_word(
+    id: int,
+    service: Annotated[WordService, Depends(get_word_service)],
+) -> DeletedIdResponse:
+    deleted_id = await service.delete_word(id)
+    return DeletedIdResponse(id=deleted_id)
 
 
 @router.put(

@@ -16,3 +16,7 @@ class CreateWordPayload(BaseModel):
 
 class WordsListResponse(BaseModel):
     wordpairs: list[WordPairResponse]
+
+
+class DeletedIdResponse(BaseModel):
+    id: int

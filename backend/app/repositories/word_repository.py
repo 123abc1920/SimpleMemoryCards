@@ -1,4 +1,4 @@
-from sqlalchemy import or_, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import WordPair
 
@@ -28,3 +28,8 @@ class WordRepository:
         )
         result = await self.session.scalars(stmt)
         return list(result.all())
+
+    async def delete_word(self, id: int) -> int:
+        await self.session.execute(delete(WordPair).where(WordPair.id == id))
+        await self.session.commit()
+        return id

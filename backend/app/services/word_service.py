@@ -11,3 +11,7 @@ class WordService:
 
     async def search_word(self, text: str | None = None) -> list[WordPair]:
         return await self.repository.search_word(text)
+
+    async def delete_word(self, id: int):
+        deleted_id = await self.repository.delete_word(id)
+        return deleted_id
