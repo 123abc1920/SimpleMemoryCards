@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { motion } from "motion-v";
 
 const isTranslationFor = ref(false);
 
@@ -77,20 +78,62 @@ onMounted(async () => {
   await getWord();
   lastWord.value = currentWord.value;
 });
+
+const pulseKey = ref(0);
+
+const isAnimating = ref(false);
+
+const textAngle = ref(0);
+
+function handleFlip() {
+  if (isAnimating.value) return;
+
+  textAngle.value = 0;
+
+  isAnimating.value = true;
+  pulseKey.value++;
+
+  setTimeout(() => {
+    textAngle.value = 180;
+    flipCard();
+  }, 350);
+
+  setTimeout(() => {
+    isAnimating.value = false;
+  }, 1000);
+}
 </script>
 
 <template>
   <div class="container text-center mt-5">
     <div class="d-flex flex-column flex-md-row gap-3">
-      <div class="w-100">
-        <div
+      <div class="w-100" style="perspective: 1200px">
+        <motion.div
+          :key="pulseKey"
+          :animate="
+            pulseKey > 0
+              ? {
+                  rotateY: [0, -180],
+                  originX: [1, 0.5],
+                }
+              : {}
+          "
+          :transition="{
+            duration: 1,
+          }"
           class="card bg-dark border-primary ratio ratio-16x9"
-          @click="flipCard()"
+          @click="handleFlip"
         >
           <div class="d-flex justify-content-center align-items-center p-3">
-            <h3 class="text-body-secondary">{{ displayText }}</h3>
+            <h3
+              :style="{ transform: `rotateY(${textAngle}deg)` }"
+              class="text-body-secondary"
+            >
+              {{ displayText }}
+            </h3>
           </div>
-        </div>
+        </motion.div>
+
         <div class="d-flex gap-2 m-2 mt-5">
           <button
             type="button"
@@ -126,3 +169,9 @@ onMounted(async () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.inverted-text {
+  transform: rotateY(-180deg);
+}
+</style>
