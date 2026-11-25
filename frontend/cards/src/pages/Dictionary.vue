@@ -164,7 +164,7 @@ onMounted(async () => {
       <div
         v-for="wordpair in wordpairs"
         :key="wordpair.id"
-        class="d-flex flex-row gap-4 align-items-center"
+        class="d-flex flex-row gap-4 align-items-center hoverable"
       >
         <button
           type="button"

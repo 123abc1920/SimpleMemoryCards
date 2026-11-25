@@ -37,6 +37,15 @@ $cyan:    #32fbe2;
   }
 }
 
+.hoverable {
+  transition: scale 0.5s ease, background-color 0.5s ease;
+
+  &:hover {
+    background-color: rgba($purple, 0.6);
+    scale: 1.05;
+  }
+}
+
 @import "bootswatch/dist/vapor/variables";
 @import "bootstrap/scss/bootstrap";
 @import "bootswatch/dist/vapor/bootswatch";

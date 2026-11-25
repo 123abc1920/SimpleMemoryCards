@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@animate-ui/vue": "^2.4.6",
     "@tsparticles/engine": "^4.6.0",
     "@tsparticles/vue3": "^4.6.0",
     "bootstrap": "^5.3.9",
