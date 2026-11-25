@@ -96,7 +96,7 @@ function handleFlip() {
   setTimeout(() => {
     textAngle.value = 180;
     flipCard();
-  }, 350);
+  }, 200);
 
   setTimeout(() => {
     isAnimating.value = false;
@@ -121,16 +121,19 @@ function handleFlip() {
           :transition="{
             duration: 1,
           }"
-          class="card bg-dark border-primary ratio ratio-16x9"
+          class="card bg-dark border-primary ratio ratio-16x9 rounded-4"
           @click="handleFlip"
         >
           <div class="d-flex justify-content-center align-items-center p-3">
-            <h3
-              :style="{ transform: `rotateY(${textAngle}deg)` }"
-              class="text-body-secondary"
-            >
-              {{ displayText }}
-            </h3>
+            <Transition name="text-fade" mode="out-in">
+              <h3
+                :key="displayText"
+                :style="{ transform: `rotateY(${textAngle}deg)` }"
+                class="text-body-secondary"
+              >
+                {{ displayText }}
+              </h3>
+            </Transition>
           </div>
         </motion.div>
 
@@ -171,7 +174,16 @@ function handleFlip() {
 </template>
 
 <style scoped>
-.inverted-text {
-  transform: rotateY(-180deg);
+.text-fade-enter-active,
+.text-fade-leave-active {
+  transition: opacity 0.1s ease;
+}
+
+.text-fade-enter-from {
+  opacity: 0;
+}
+
+.text-fade-leave-to {
+  opacity: 0;
 }
 </style>
