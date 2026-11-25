@@ -1,6 +1,7 @@
 from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import WordPair
+import random
 
 
 class WordRepository:
@@ -49,3 +50,18 @@ class WordRepository:
         await self.session.refresh(word_pair)
 
         return word_pair
+
+    async def get_word(self, id: int) -> WordPair | None:
+        stmt = select(WordPair).where(WordPair.id == id)
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def get_random_word(self) -> WordPair | None:
+        result = await self.session.execute(select(WordPair))
+        wordpairs = list(result.scalars().all())
+
+        if len(wordpairs) == 0:
+            return None
+
+        index = random.randint(0, len(wordpairs) - 1)
+        return wordpairs[index]

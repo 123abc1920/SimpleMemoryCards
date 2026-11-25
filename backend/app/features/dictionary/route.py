@@ -29,6 +29,39 @@ def get_word_service(
 ) -> WordService:
     return WordService(repository)
 
+
+@router.get(
+    "/api/v1/word/search",
+    status_code=status.HTTP_200_OK,
+)
+async def find_word(
+    service: Annotated[WordService, Depends(get_word_service)],
+    text: str | None = None,
+):
+    search_result = await service.search_word(text)
+    return WordsListResponse(wordpairs=search_result)
+
+
+@router.get(
+    "/api/v1/word/random",
+    status_code=status.HTTP_200_OK,
+)
+async def get_random_word(
+    service: Annotated[WordService, Depends(get_word_service)],
+) -> WordPairResponse:
+    wordpair = await service.get_random_word()
+
+    if wordpair is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"There are no words",
+        )
+
+    return WordPairResponse(
+        id=wordpair.id, word=wordpair.word, translation=wordpair.translation
+    )
+
+
 # TODO: add exceptions
 @router.post(
     "/api/v1/word",
@@ -44,26 +77,6 @@ async def set_word(
     return WordPairResponse(
         id=wordpair.id, word=wordpair.word, translation=wordpair.translation
     )
-
-
-@router.get(
-    "/api/v1/word",
-    status_code=status.HTTP_200_OK,
-)
-async def get_word() -> WordPairResponse:
-    return WordPairResponse(word="test", translation="test2")
-
-
-@router.delete(
-    "/api/v1/word/{id}",
-    status_code=status.HTTP_200_OK,
-)
-async def delete_word(
-    id: int,
-    service: Annotated[WordService, Depends(get_word_service)],
-) -> DeletedIdResponse:
-    deleted_id = await service.delete_word(id)
-    return DeletedIdResponse(id=deleted_id)
 
 
 @router.put(
@@ -88,12 +101,33 @@ async def update_word(
 
 
 @router.get(
-    "/api/v1/search",
+    "/api/v1/word/{id}",
     status_code=status.HTTP_200_OK,
 )
-async def find_word(
+async def get_word(
+    id: int,
     service: Annotated[WordService, Depends(get_word_service)],
-    text: str | None = None,
-):
-    search_result = await service.search_word(text)
-    return WordsListResponse(wordpairs=search_result)
+) -> WordPairResponse:
+    wordpair = await service.get_word(id)
+
+    if wordpair is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Word with id={id} not found",
+        )
+
+    return WordPairResponse(
+        id=wordpair.id, word=wordpair.word, translation=wordpair.translation
+    )
+
+
+@router.delete(
+    "/api/v1/word/{id}",
+    status_code=status.HTTP_200_OK,
+)
+async def delete_word(
+    id: int,
+    service: Annotated[WordService, Depends(get_word_service)],
+) -> DeletedIdResponse:
+    deleted_id = await service.delete_word(id)
+    return DeletedIdResponse(id=deleted_id)

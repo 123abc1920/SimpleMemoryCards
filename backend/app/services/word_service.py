@@ -20,3 +20,9 @@ class WordService:
         self, id: int, word: str, translation: str
     ) -> WordPair | None:
         return await self.repository.update_word(id, word, translation)
+
+    async def get_word(self, id: int) -> WordPair | None:
+        return await self.repository.get_word(id)
+
+    async def get_random_word(self) -> WordPair | None:
+        return await self.repository.get_random_word()
