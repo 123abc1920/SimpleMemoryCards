@@ -8,6 +8,8 @@ const displayText = ref("");
 const currentWord = ref(null);
 const lastWord = ref(null);
 
+const isOnLast = ref(false);
+
 const fetchWord = async () => {
   try {
     const response = await fetch("http://localhost:8001/api/v1/word/random");
@@ -29,18 +31,46 @@ const getWord = async () => {
   currentWord.value = result;
 
   displayText.value = currentWord.value.word;
-
   if (isTranslationFor.value === true) {
     displayText.value = currentWord.value.translation;
   }
 };
 
 const flipCard = () => {
-  if (displayText.value === currentWord.value.word) {
-    displayText.value = currentWord.value.translation;
+  if (isOnLast.value === false) {
+    if (displayText.value === currentWord.value.word) {
+      displayText.value = currentWord.value.translation;
+    } else {
+      displayText.value = currentWord.value.word;
+    }
   } else {
-    displayText.value = currentWord.value.word;
+    if (displayText.value === lastWord.value.word) {
+      displayText.value = lastWord.value.translation;
+    } else {
+      displayText.value = lastWord.value.word;
+    }
   }
+};
+
+const getDisplayTest = (word) => {
+  displayText.value = word.word;
+  if (isTranslationFor.value === true) {
+    displayText.value = word.translation;
+  }
+};
+
+const nextWordFun = async () => {
+  if (isOnLast.value === false) {
+    lastWord.value = currentWord.value;
+    await getWord();
+  }
+  isOnLast.value = false;
+  getDisplayTest(currentWord.value);
+};
+
+const lastWordFun = async () => {
+  getDisplayTest(lastWord.value);
+  isOnLast.value = true;
 };
 
 onMounted(async () => {
@@ -62,10 +92,20 @@ onMounted(async () => {
           </div>
         </div>
         <div class="d-flex gap-2 m-2 mt-5">
-          <button type="button" class="btn btn-secondary flex-fill">
+          <button
+            type="button"
+            class="btn btn-secondary flex-fill"
+            @click="lastWordFun()"
+          >
             Назад
           </button>
-          <button type="button" class="btn btn-primary flex-fill">Далее</button>
+          <button
+            type="button"
+            class="btn btn-primary flex-fill"
+            @click="nextWordFun()"
+          >
+            Далее
+          </button>
         </div>
       </div>
       <div class="w-100 p-3">
