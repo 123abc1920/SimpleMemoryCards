@@ -80,7 +80,7 @@ const fetchCards = async (_text) => {
   try {
     const params = new URLSearchParams({ text: _text });
     const response = await fetch(
-      `http://localhost:8001/api/v1/search?${params}`,
+      `http://localhost:8001/api/v1/word/search?${params}`,
     );
 
     if (!response.ok) {
