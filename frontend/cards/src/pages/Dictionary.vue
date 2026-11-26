@@ -96,6 +96,7 @@ const fetchCards = async (_text) => {
 };
 
 const setWordPairs = async (_text) => {
+  _text ??= "";
   const cardsResult = await fetchCards(_text);
   wordpairs.value = cardsResult.wordpairs;
 };
@@ -174,65 +175,94 @@ onMounted(async () => {
     </AnimatePresence>
 
     <div class="d-flex flex-column gap-2">
-      <div
-        v-for="wordpair in wordpairs"
-        :key="wordpair.id"
-        class="d-flex flex-row gap-4 align-items-center hoverable"
-      >
-        <button
-          type="button"
-          class="btn btn-danger"
-          @click="removeWordPair(wordpair.id)"
+      <AnimatePresence mode="wait">
+        <motion.div
+          v-if="wordpairs.length > 0"
+          key="list"
+          :initial="{ opacity: 0 }"
+          :animate="{ opacity: 1 }"
+          :exit="{ opacity: 0 }"
+          :transition="{ duration: 0.5 }"
+          class="d-flex flex-column gap-2"
         >
-          <i class="bi bi-trash-fill"></i>
-        </button>
-
-        <div class="d-flex flex-row gap-2 w-100 underline-div">
-          <p
-            v-if="editingId !== wordpair.id"
-            class="lead text-light w-100 text-start mb-0"
+          <div
+            v-for="wordpair in wordpairs"
+            :key="wordpair.id"
+            class="d-flex flex-row gap-4 align-items-center hoverable"
           >
-            {{ wordpair.word }}
-          </p>
-          <input
-            v-else
-            v-model="wordpair.word"
-            type="text"
-            placeholder="Слово"
-            class="form-control w-100"
-          />
+            <button
+              type="button"
+              class="btn btn-danger"
+              @click="removeWordPair(wordpair.id)"
+            >
+              <i class="bi bi-trash-fill"></i>
+            </button>
 
-          <p
-            v-if="editingId !== wordpair.id"
-            class="lead text-primary w-100 text-start mb-0"
-          >
-            {{ wordpair.translation }}
-          </p>
-          <input
-            v-else
-            v-model="wordpair.translation"
-            type="text"
-            placeholder="Перевод"
-            class="form-control w-100"
-          />
-        </div>
+            <div class="d-flex flex-row gap-2 w-100 underline-div">
+              <p
+                v-if="editingId !== wordpair.id"
+                class="lead text-light w-100 text-start mb-0"
+              >
+                {{ wordpair.word }}
+              </p>
+              <input
+                v-else
+                v-model="wordpair.word"
+                type="text"
+                placeholder="Слово"
+                class="form-control w-100"
+              />
 
-        <button
-          type="button"
-          class="btn btn-outline-secondary"
-          @click="
-            if (editingId === null) {
-              editingId = wordpair.id;
-            } else {
-              updateWordPair(wordpair.id, wordpair.word, wordpair.translation);
-              editingId = null;
-            }
-          "
+              <p
+                v-if="editingId !== wordpair.id"
+                class="lead text-primary w-100 text-start mb-0"
+              >
+                {{ wordpair.translation }}
+              </p>
+              <input
+                v-else
+                v-model="wordpair.translation"
+                type="text"
+                placeholder="Перевод"
+                class="form-control w-100"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              @click="
+                if (editingId === null) {
+                  editingId = wordpair.id;
+                } else {
+                  updateWordPair(
+                    wordpair.id,
+                    wordpair.word,
+                    wordpair.translation,
+                  );
+                  editingId = null;
+                }
+              "
+            >
+              <i v-if="editingId !== wordpair.id" class="bi bi-pencil-fill"></i>
+              <i v-else class="bi bi-check-lg"></i>
+            </button>
+          </div>
+        </motion.div>
+
+        <motion.div
+          v-else
+          key="empty"
+          :initial="{ opacity: 0 }"
+          :animate="{ opacity: 1 }"
+          :exit="{ opacity: 0 }"
+          :transition="{ duration: 0.5 }"
+          class="text-center"
         >
-          <i v-if="editingId !== wordpair.id" class="bi bi-pencil-fill"></i>
-          <i v-else class="bi bi-check-lg"></i>
-        </button>
-      </div>
+          <i class="bi bi-book-half mb-0 p-0" style="font-size: 16rem"></i>
+          <h1 class="mt-0 p-0">Слова не найдены!</h1>
+        </motion.div>
+      </AnimatePresence>
     </div>
   </div>
 </template>
