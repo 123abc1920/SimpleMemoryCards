@@ -121,7 +121,7 @@ function handleFlip() {
           :transition="{
             duration: 1,
           }"
-          class="card bg-dark border-primary ratio ratio-16x9 rounded-4"
+          class="card bg-dark border-primary ratio ratio-16x9 rounded-4 bg-gradient"
           @click="handleFlip"
         >
           <div class="d-flex justify-content-center align-items-center p-3">

@@ -191,7 +191,7 @@ onMounted(async () => {
 
           <p
             v-if="editingId !== wordpair.id"
-            class="lead text-secondary w-100 text-start mb-0"
+            class="lead text-primary w-100 text-start mb-0"
           >
             {{ wordpair.translation }}
           </p>

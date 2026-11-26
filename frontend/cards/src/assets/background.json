@@ -36,7 +36,7 @@
         "links": {
             "enable": true,
             "distance": 150,
-            "color": "#ea39b8",
+            "color": "#7ed9df",
             "opacity": 0.4,
             "width": 1
         },
