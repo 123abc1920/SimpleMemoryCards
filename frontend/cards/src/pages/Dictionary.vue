@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { motion, AnimatePresence } from "motion-v";
 
 const editingId = ref(null);
 
@@ -130,35 +131,47 @@ onMounted(async () => {
       </button>
     </div>
 
-    <div v-if="isNewWord" class="d-flex flex-row gap-2 mb-5">
-      <input
-        v-model="addWordText"
-        type="text"
-        class="form-control"
-        placeholder="Слово"
-      />
-      <input
-        v-model="addTranslateText"
-        type="text"
-        class="form-control"
-        placeholder="Перевод"
-      />
+    <AnimatePresence>
+      <motion.div
+        v-if="isNewWord"
+        :key="isNewWord"
+        :initial="{ opacity: 0, height: 0 }"
+        :animate="{ opacity: 1, height: 'auto' }"
+        :exit="{ opacity: 0, height: 0 }"
+        :transition="{ duration: 1 }"
+        style="overflow: hidden"
+      >
+        <div class="d-flex flex-row gap-2 pb-5">
+          <input
+            v-model="addWordText"
+            type="text"
+            class="form-control"
+            placeholder="Слово"
+          />
+          <input
+            v-model="addTranslateText"
+            type="text"
+            class="form-control"
+            placeholder="Перевод"
+          />
 
-      <button
-        type="button"
-        class="btn btn-success ms-2"
-        @click="addWord(addWordText, addTranslateText)"
-      >
-        <i class="bi bi-check-lg"></i>
-      </button>
-      <button
-        type="button"
-        class="btn btn-outline-danger"
-        @click="isNewWord = false"
-      >
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
+          <button
+            type="button"
+            class="btn btn-success ms-2"
+            @click="addWord(addWordText, addTranslateText)"
+          >
+            <i class="bi bi-check-lg"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-danger"
+            @click="isNewWord = false"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </motion.div>
+    </AnimatePresence>
 
     <div class="d-flex flex-column gap-2">
       <div
