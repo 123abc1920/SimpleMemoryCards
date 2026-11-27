@@ -80,9 +80,7 @@ const addWord = async (_word, _translation) => {
 const fetchCards = async (_text) => {
   try {
     const params = new URLSearchParams({ text: _text });
-    const response = await fetch(
-      `/api/v1/word/search?${params}`,
-    );
+    const response = await fetch(`/api/v1/word/search?${params}`);
 
     if (!response.ok) {
       throw new Error(`HTTP ошибка: ${response.status}`);
@@ -159,14 +157,22 @@ onMounted(async () => {
           <button
             type="button"
             class="btn btn-success ms-2"
-            @click="addWord(addWordText, addTranslateText)"
+            @click="
+              addWord(addWordText, addTranslateText);
+              addWordText = '';
+              addTranslateText = '';
+            "
           >
             <i class="bi bi-check-lg"></i>
           </button>
           <button
             type="button"
             class="btn btn-outline-danger"
-            @click="isNewWord = false"
+            @click="
+              isNewWord = false;
+              addWordText = '';
+              addTranslateText = '';
+            "
           >
             <i class="bi bi-x-lg"></i>
           </button>

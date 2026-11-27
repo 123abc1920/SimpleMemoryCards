@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue";
 import { motion } from "motion-v";
 
-const isTranslationFor = ref(false);
+const isTranslationFirst = ref(false);
 
 const displayText = ref("");
 
@@ -10,6 +10,7 @@ const currentWord = ref(null);
 const lastWord = ref(null);
 
 const isOnLast = ref(false);
+const isFlipped = ref(false);
 
 const fetchWord = async () => {
   try {
@@ -35,15 +36,17 @@ const getDisplayTest = (word) => {
 
   let newDisplayText = "";
 
-  if (isTranslationFor.value === true) {
-    newDisplayText = word.translation;
-    if (newDisplayText === displayText.value) {
+  if (isTranslationFirst.value === true) {
+    if (isFlipped.value === true) {
       newDisplayText = word.word;
+    } else {
+      newDisplayText = word.translation;
     }
   } else {
-    newDisplayText = word.word;
-    if (newDisplayText === displayText.value) {
+    if (isFlipped.value === true) {
       newDisplayText = word.translation;
+    } else {
+      newDisplayText = word.word;
     }
   }
 
@@ -57,6 +60,8 @@ const getWord = async () => {
 };
 
 const flipCard = () => {
+  isFlipped.value = !isFlipped.value;
+  console.log(isFlipped.value);
   if (isOnLast.value === false) {
     getDisplayTest(currentWord.value);
   } else {
@@ -65,6 +70,7 @@ const flipCard = () => {
 };
 
 const nextWordFun = async () => {
+  isFlipped.value = false;
   if (isOnLast.value === false) {
     lastWord.value = currentWord.value;
     await getWord();
@@ -74,6 +80,7 @@ const nextWordFun = async () => {
 };
 
 const lastWordFun = async () => {
+  isFlipped.value = false;
   getDisplayTest(lastWord.value);
   isOnLast.value = true;
 };
@@ -164,8 +171,8 @@ function handleFlip() {
           <input
             class="form-check-input"
             type="checkbox"
-            v-model="isTranslationFor"
-            @click="flipCard()"
+            v-model="isTranslationFirst"
+            @click="getWord()"
             id="flexSwitchCheckDefault"
           />
           <label class="form-check-label" for="flexSwitchCheckDefault"
