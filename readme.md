@@ -2,11 +2,11 @@
 
 Simple app for flipping cards and memorizing words. App contains main screen with one card:
 
-![Main screen]("https://raw.githubusercontent.com/123abc1920/SimpleMemoryCards/refs/heads/main/readme-sources/cards.png")
+![Main screen](https://raw.githubusercontent.com/123abc1920/SimpleMemoryCards/refs/heads/main/readme-sources/cards.png)
 
 and the second screen with dictionary:
 
-![Dictionary screen]("https://raw.githubusercontent.com/123abc1920/SimpleMemoryCards/refs/heads/main/readme-sources/dicts.png")
+![Dictionary screen](https://raw.githubusercontent.com/123abc1920/SimpleMemoryCards/refs/heads/main/readme-sources/dicts.png)
 
 ## Installation
 
