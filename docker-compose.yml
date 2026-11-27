@@ -1,0 +1,16 @@
+services:
+  app:
+    image: simple-memory-cards:latest
+    pull_policy: build
+    build: .
+    container_name: simple-memory-cards
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    env_file:
+      - .env
+    restart: no
+    volumes:
+      - cards_data:/app/data
+
+volumes:
+  cards_data:

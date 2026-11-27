@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -29,6 +31,8 @@ def init_app() -> FastAPI:
         name=f"{settings.client}",
     )
     app.mount("/", StaticFiles(directory=f"{settings.client}", html=True), name="spa")
+
+    os.makedirs("data", exist_ok=True)
 
     return app
 

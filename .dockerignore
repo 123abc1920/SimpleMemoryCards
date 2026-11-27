@@ -1,0 +1,129 @@
+# Version control
+
+.git
+.gitignore
+.gitattributes
+
+# Virtual environments
+
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Python cache & build artifacts
+
+**/**pycache**/
+**/_.py[cod]
+_$py.class
+_.egg-info/
+.eggs/
+dist/
+build/
+wheels/
+_.egg
+.Python
+
+# Testing, linting & type-checking caches
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.\*
+htmlcov/
+coverage.xml
+tests/
+
+# Environment variables & local secrets
+
+.env
+.env._
+!.env.example
+_.pem
+\*.key
+
+# Local databases & logs
+
+_.sqlite3
+_.sqlite3-journal
+_.db
+_.log
+
+# IDEs & OS files
+
+.vscode/
+.idea/
+_.swp
+_.swo
+.DS_Store
+Thumbs.db
+
+# Docker & documentation
+
+Dockerfile*
+docker-compose*
+.dockerignore
+README.md
+docs/
+
+# Dependencies (will be installed cleanly inside the container)
+
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs & cache
+
+dist
+dist-ssr
+.vite
+\*.local
+
+# Environment variables & secrets
+
+.env
+.env.\*
+!.env.example
+
+# Version control & CI/CD
+
+.git
+.gitignore
+.github
+.gitlab-ci.yml
+
+# Docker files
+
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# IDE, OS & testing files
+
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+coverage
+cypress/videos
+cypress/screenshots
+playwright-report
+test-results
+
+# Documentation
+
+README.md
+docs
+
+# Databases
+*.db
+**/*.db
+*.sqlite*
+**/*.sqlite*
+backend/data/
