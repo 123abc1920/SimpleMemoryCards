@@ -27,36 +27,40 @@ const fetchWord = async () => {
   }
 };
 
+const getDisplayTest = (word) => {
+  if (!word) {
+    displayText.value = "Слов не найдено!";
+    return;
+  }
+
+  let newDisplayText = "";
+
+  if (isTranslationFor.value === true) {
+    newDisplayText = word.translation;
+    if (newDisplayText === displayText.value) {
+      newDisplayText = word.word;
+    }
+  } else {
+    newDisplayText = word.word;
+    if (newDisplayText === displayText.value) {
+      newDisplayText = word.translation;
+    }
+  }
+
+  displayText.value = newDisplayText;
+};
+
 const getWord = async () => {
   const result = await fetchWord();
   currentWord.value = result;
-
-  displayText.value = currentWord.value.word;
-  if (isTranslationFor.value === true) {
-    displayText.value = currentWord.value.translation;
-  }
+  getDisplayTest(currentWord.value);
 };
 
 const flipCard = () => {
   if (isOnLast.value === false) {
-    if (displayText.value === currentWord.value.word) {
-      displayText.value = currentWord.value.translation;
-    } else {
-      displayText.value = currentWord.value.word;
-    }
+    getDisplayTest(currentWord.value);
   } else {
-    if (displayText.value === lastWord.value.word) {
-      displayText.value = lastWord.value.translation;
-    } else {
-      displayText.value = lastWord.value.word;
-    }
-  }
-};
-
-const getDisplayTest = (word) => {
-  displayText.value = word.word;
-  if (isTranslationFor.value === true) {
-    displayText.value = word.translation;
+    getDisplayTest(lastWord.value);
   }
 };
 

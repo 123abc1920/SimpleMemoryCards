@@ -21,7 +21,7 @@ const activeTab = ref("home");
             emit('back');
           "
         >
-          Home
+          Cards
         </button>
         <motion.div
           v-if="activeTab === 'home'"
@@ -41,7 +41,7 @@ const activeTab = ref("home");
             emit('next');
           "
         >
-          Profile
+          Dictionary
         </button>
         <motion.div
           v-if="activeTab === 'profile'"

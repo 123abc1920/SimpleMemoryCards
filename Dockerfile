@@ -14,4 +14,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ .
 COPY --from=frontend-builder /app/frontend/cards/dist ./dist
 
-CMD sh -c "uvicorn main:init_app --factory --host 0.0.0.0 --port ${APP_PORT}"
+CMD sh -c "alembic upgrade head && uvicorn main:init_app --factory --host 0.0.0.0 --port ${APP_PORT}"

@@ -23,7 +23,9 @@ from app.core.config import settings
 
 target_metadata = Base.metadata
 
-config.set_main_option("sqlalchemy.url", settings.sqlalchemy_database_uri)
+config.set_main_option(
+    "sqlalchemy.url", settings.sqlalchemy_database_uri.replace("+aiosqlite", "")
+)
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
