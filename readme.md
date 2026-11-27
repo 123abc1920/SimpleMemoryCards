@@ -13,7 +13,7 @@ and the second screen with dictionary:
 1. Clone git repository:
 
 ```
-git clone
+git clone https://github.com/123abc1920/SimpleMemoryCards.git
 ```
 
 2. Create an .env file next to the .env.example:
