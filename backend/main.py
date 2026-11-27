@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import uvicorn
 from app.core.config import settings
 from app.features import dictionary_router
@@ -21,6 +22,13 @@ def init_app() -> FastAPI:
     )
 
     register_routes(app)
+
+    app.mount(
+        f"/{settings.client}",
+        StaticFiles(directory=f"{settings.client}"),
+        name=f"{settings.client}",
+    )
+    app.mount("/", StaticFiles(directory=f"{settings.client}", html=True), name="spa")
 
     return app
 

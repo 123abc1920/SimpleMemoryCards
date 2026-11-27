@@ -20,6 +20,8 @@ class Settings(BaseSettings):
 
     db_url_prefix: str
 
+    client: str
+
     @property
     def sqlalchemy_database_uri(self) -> str:
         return URL.create(

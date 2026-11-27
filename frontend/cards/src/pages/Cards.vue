@@ -13,7 +13,7 @@ const isOnLast = ref(false);
 
 const fetchWord = async () => {
   try {
-    const response = await fetch("http://localhost:8001/api/v1/word/random");
+    const response = await fetch("/api/v1/word/random");
 
     if (!response.ok) {
       throw new Error(`Ошибка HTTP: ${response.status}`);

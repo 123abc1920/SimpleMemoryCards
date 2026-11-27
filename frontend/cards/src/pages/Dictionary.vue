@@ -10,7 +10,7 @@ const wordpairs = ref([]);
 
 const updateWordPair = async (_id, _word, _translation) => {
   try {
-    const response = await fetch("http://localhost:8001/api/v1/word", {
+    const response = await fetch("/api/v1/word", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -40,7 +40,7 @@ const updateWordPair = async (_id, _word, _translation) => {
 
 const removeWordPair = async (_id) => {
   try {
-    const response = await fetch(`http://localhost:8001/api/v1/word/${_id}`, {
+    const response = await fetch(`/api/v1/word/${_id}`, {
       method: "DELETE",
     });
 
@@ -57,7 +57,7 @@ const removeWordPair = async (_id) => {
 
 const addWord = async (_word, _translation) => {
   try {
-    const response = await fetch(`http://localhost:8001/api/v1/word`, {
+    const response = await fetch(`/api/v1/word`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -81,7 +81,7 @@ const fetchCards = async (_text) => {
   try {
     const params = new URLSearchParams({ text: _text });
     const response = await fetch(
-      `http://localhost:8001/api/v1/word/search?${params}`,
+      `/api/v1/word/search?${params}`,
     );
 
     if (!response.ok) {
