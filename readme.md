@@ -2,11 +2,11 @@
 
 Simple app for flipping cards and memorizing words. App contains main screen with one card:
 
-![Main screen]()
+![Main screen]("https://github.com/123abc1920/SimpleMemoryCards/blob/main/readme-sources/cards.png")
 
 and the second screen with dictionary:
 
-![Dictionary screen]()
+![Dictionary screen]("https://github.com/123abc1920/SimpleMemoryCards/blob/main/readme-sources/dicts.png")
 
 ## Installation
 
@@ -15,6 +15,7 @@ and the second screen with dictionary:
 ```
 git clone
 ```
+
 2. Create an .env file next to the .env.example:
 
 ```
@@ -30,7 +31,7 @@ DB_URL_PREFIX=sqlite+aiosqlite
 CLIENT=dist
 ```
 
-__Fill in the SECKRET_KEY field of your choice.__
+**Fill in the SECKRET_KEY field of your choice.**
 
 2. Run docker-compose.yml:
 
@@ -40,22 +41,26 @@ docker compose up -d
 
 ## Special features
 
-- At your ```localhost:APP_PORT/docs``` you can interact directly with the database using Swagger API.
+- At your `localhost:APP_PORT/docs` you can interact directly with the database using Swagger API.
 
 - You database are in the docker volume cards_data.
 
 - To delete docker container use:
+
 ```
 docker compose down
 ```
+
 This command saves your database with your dictionary in the docker volume.
 
 ---
+
 ---
 
-### __WARNING!!!__ the next command deletes __ALL__ of your data permanently:
+### **WARNING!!!** the next command deletes **ALL** of your data permanently:
 
 - To delete docker container and all app data (your dictionary) use:
+
 ```
 docker compose down -v
 ```
